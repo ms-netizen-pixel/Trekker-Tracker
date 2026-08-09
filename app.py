@@ -1,4 +1,6 @@
-from flask import Flask
+#from flask import Flask
+#from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for
 from config import Config
 from models import db, User
 
@@ -31,17 +33,52 @@ with app.app_context():
         db.session.add(admin)
         db.session.commit()
 
-
 @app.route("/")
-
 def home():
-    return """
-    <h1>Trekking Management System</h1>
+    return render_template("home.html")
 
-    <a href='/login'>Login</a><br>
 
-    <a href='/register'>Register</a>
-    """
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+
+        name = request.form["name"]
+        email = request.form["email"]
+        phone = request.form["phone"]
+        password = request.form["password"]
+        role = request.form["role"]
+
+        existing_user = User.query.filter_by(email=email).first()
+
+        if existing_user:
+            return "Email already registered"
+
+        if role == "staff":
+            approved = False
+        else:
+            approved = True
+
+        new_user = User(
+            name=name,
+            email=email,
+            phone=phone,
+            password=password,
+            role=role,
+            approved=approved
+        )
+
+        db.session.add(new_user)
+        db.session.commit()
+
+        return redirect(url_for("login"))
+
+    return render_template("register.html")
 
 
 if __name__ == "__main__":
