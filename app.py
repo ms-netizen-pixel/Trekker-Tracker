@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for
 from config import Config
 from models import db, User, Trek, Booking
-from datetime import datetime
+
 
 app = Flask(__name__)
 
@@ -9,13 +9,13 @@ app.config.from_object(Config)
 
 db.init_app(app)
 
+
+# Create database tables and admin account
 with app.app_context():
 
     db.create_all()
 
-    admin = User.query.filter_by(
-        email="admin@gmail.com"
-    ).first()
+    admin = User.query.filter_by(email="admin@gmail.com").first()
 
     if not admin:
 
@@ -131,6 +131,8 @@ def admin_dashboard():
         booking_count=booking_count
     )
 
+
+# View all treks
 @app.route("/admin/treks")
 def manage_treks():
 
@@ -141,6 +143,8 @@ def manage_treks():
         treks=treks
     )
 
+
+# Add trek
 @app.route("/admin/treks/add", methods=["GET", "POST"])
 def add_trek():
 
@@ -152,22 +156,15 @@ def add_trek():
         duration = int(request.form["duration"])
         available_slots = int(request.form["available_slots"])
         status = request.form["status"]
-
-        start_date = datetime.strptime(
-            request.form["start_date"],
-            "%Y-%m-%d"
-        ).date()
-
-        end_date = datetime.strptime(
-            request.form["end_date"],
-            "%Y-%m-%d"
-        ).date()
+        start_date = request.form["start_date"]
+        end_date = request.form["end_date"]
 
         new_trek = Trek(
             name=name,
             location=location,
             difficulty=difficulty,
             duration=duration,
+            slots=available_slots,
             available_slots=available_slots,
             status=status,
             start_date=start_date,
@@ -182,5 +179,93 @@ def add_trek():
     return render_template("add_trek.html")
 
 
+# Edit trek
+@app.route("/admin/treks/edit/<int:trek_id>", methods=["GET", "POST"])
+def edit_trek(trek_id):
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    if request.method == "POST":
+
+        trek.name = request.form["name"]
+        trek.location = request.form["location"]
+        trek.difficulty = request.form["difficulty"]
+        trek.duration = int(request.form["duration"])
+        trek.available_slots = int(request.form["available_slots"])
+        trek.status = request.form["status"]
+        trek.start_date = request.form["start_date"]
+        trek.end_date = request.form["end_date"]
+        trek.description = request.form["description"]
+
+        db.session.commit()
+
+        return redirect(url_for("manage_treks"))
+
+    return render_template("edittrek.html", trek=trek)
+
+
+# Delete trek
+@app.route("/admin/treks/delete/<int:trek_id>")
+def delete_trek(trek_id):
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    db.session.delete(trek)
+    db.session.commit()
+
+    return redirect(url_for("manage_treks"))
+
+
+
+
+# Manage staff
+@app.route("/admin/staff")
+def manage_staff():
+
+    staff_members = User.query.filter_by(role="staff").all()
+
+    return render_template(
+        "managestaff.html",
+        staff_members=staff_members
+    )
+
+
+# Approve staff
+@app.route("/admin/staff/approve/<int:staff_id>")
+def approve_staff(staff_id):
+
+    staff = User.query.get_or_404(staff_id)
+
+    staff.approved = True
+
+    db.session.commit()
+
+    return redirect(url_for("manage_staff"))
+
+
+# Blacklist staff
+@app.route("/admin/staff/blacklist/<int:staff_id>")
+def blacklist_staff(staff_id):
+
+    staff = User.query.get_or_404(staff_id)
+
+    staff.blacklisted = True
+
+    db.session.commit()
+
+    return redirect(url_for("manage_staff"))
+
+
+# Unblacklist staff
+@app.route("/admin/staff/unblacklist/<int:staff_id>")
+def unblacklist_staff(staff_id):
+
+    staff = User.query.get_or_404(staff_id)
+
+    staff.blacklisted = False
+
+    db.session.commit()
+
+    return redirect(url_for("manage_staff"))
 if __name__ == "__main__":
     app.run(debug=True)

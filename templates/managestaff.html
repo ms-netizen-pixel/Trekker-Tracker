@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Manage Staff</h2>
+
+<table class="table table-bordered table-striped mt-4">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Approval</th>
+            <th>Blacklist</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for staff in staff_members %}
+
+        <tr>
+            <td>{{ staff.id }}</td>
+            <td>{{ staff.name }}</td>
+            <td>{{ staff.email }}</td>
+            <td>{{ staff.phone }}</td>
+
+            <td>
+                {% if staff.approved %}
+                    Approved
+                {% else %}
+                    Pending
+                {% endif %}
+            </td>
+
+            <td>
+                {% if staff.blacklisted %}
+                    Blacklisted
+                {% else %}
+                    Active
+                {% endif %}
+            </td>
+
+            <td>
+
+                {% if not staff.approved %}
+                    <a href="{{ url_for('approve_staff', staff_id=staff.id) }}"
+                       class="btn btn-success btn-sm">
+                        Approve
+                    </a>
+                {% endif %}
+
+                {% if staff.blacklisted %}
+                    <a href="{{ url_for('unblacklist_staff', staff_id=staff.id) }}"
+                       class="btn btn-secondary btn-sm">
+                        Unblacklist
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('blacklist_staff', staff_id=staff.id) }}"
+                       class="btn btn-danger btn-sm">
+                        Blacklist
+                    </a>
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+    Back to Dashboard
+</a>
+
+{% endblock %}
