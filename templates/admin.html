@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total Treks</h5>
+            <h3>{{ trek_count }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total Users & Staff</h5>
+            <h3>{{ user_count }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total Bookings</h5>
+            <h3>{{ booking_count }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4 class="mt-4">Management</h4>
+
+<a href="{{ url_for('manage_treks') }}" class="btn btn-primary">
+    Manage Treks
+</a>
+
+<a href="#" class="btn btn-success">Manage Staff</a>
+<a href="#" class="btn btn-warning">Manage Users</a>
+<a href="#" class="btn btn-dark">View Bookings</a>
+
+{% endblock %}
