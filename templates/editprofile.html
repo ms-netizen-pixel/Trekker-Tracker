@@ -8,35 +8,42 @@
 
     <div class="mb-3">
         <label>Name</label>
+
         <input type="text"
                name="name"
                class="form-control"
-               value="{{ user.name }}"
+               value="{{ u.name }}"
                required>
     </div>
 
     <div class="mb-3">
         <label>Email</label>
+
         <input type="email"
                class="form-control"
-               value="{{ user.email }}"
+               value="{{ u.email }}"
                disabled>
     </div>
 
     <div class="mb-3">
         <label>Phone</label>
-        <input type="text"
+
+        <input type="tel"
                name="phone"
                class="form-control"
-               value="{{ user.phone }}"
+               value="{{ u.phone }}"
+               pattern="[0-9]{10}"
+               minlength="10"
+               maxlength="10"
                required>
     </div>
 
-    <button type="submit" class="btn btn-primary">
+    <button type="submit"
+            class="btn btn-primary">
         Save Changes
     </button>
 
-    <a href="{{ url_for('user_dashboard') }}"
+    <a href="{{ url_for('userdashboard') }}"
        class="btn btn-secondary">
         Cancel
     </a>

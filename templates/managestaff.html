@@ -5,7 +5,7 @@
 <h2>Manage Staff</h2>
 
 <form method="GET"
-      action="{{ url_for('manage_staff') }}"
+      action="{{ url_for('managestaff') }}"
       class="mb-3">
 
     <input type="text"
@@ -13,12 +13,12 @@
            placeholder="Search staff name"
            value="{{ search }}">
 
-    <button type="submit" class="btn btn-primary">
+    <button type="submit"
+            class="btn btn-primary">
         Search
     </button>
 
 </form>
-
 
 <table class="table table-bordered table-striped mt-4">
 
@@ -36,16 +36,17 @@
 
     <tbody>
 
-        {% for staff in staff_members %}
+        {% for s in stafflist %}
 
         <tr>
-            <td>{{ staff.id }}</td>
-            <td>{{ staff.name }}</td>
-            <td>{{ staff.email }}</td>
-            <td>{{ staff.phone }}</td>
+
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.phone }}</td>
 
             <td>
-                {% if staff.approved %}
+                {% if s.approved %}
                     Approved
                 {% else %}
                     Pending
@@ -53,7 +54,7 @@
             </td>
 
             <td>
-                {% if staff.blacklisted %}
+                {% if s.blacklisted %}
                     Blacklisted
                 {% else %}
                     Active
@@ -62,24 +63,25 @@
 
             <td>
 
-                {% if not staff.approved %}
-                    <a href="{{ url_for('approve_staff', staff_id=staff.id) }}"
+                {% if not s.approved %}
+
+                    <a href="{{ url_for('approvestaff', staffid=s.id) }}"
                        class="btn btn-success btn-sm">
                         Approve
                     </a>
+
                 {% endif %}
 
+                {% if s.blacklisted %}
 
-                {% if staff.blacklisted %}
-
-                    <a href="{{ url_for('unblacklist_staff', staff_id=staff.id) }}"
+                    <a href="{{ url_for('unblackliststaff', staffid=s.id) }}"
                        class="btn btn-secondary btn-sm">
                         Unblacklist
                     </a>
 
                 {% else %}
 
-                    <a href="{{ url_for('blacklist_staff', staff_id=staff.id) }}"
+                    <a href="{{ url_for('blackliststaff', staffid=s.id) }}"
                        class="btn btn-danger btn-sm">
                         Blacklist
                     </a>
@@ -96,8 +98,7 @@
 
 </table>
 
-
-<a href="{{ url_for('admin_dashboard') }}"
+<a href="{{ url_for('admindashboard') }}"
    class="btn btn-secondary">
     Back to Dashboard
 </a>

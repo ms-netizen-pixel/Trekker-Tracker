@@ -4,26 +4,24 @@
 
 <h2>Assign Staff</h2>
 
-<p>
-    Trek: <strong>{{ trek.name }}</strong>
-</p>
-
 <form method="POST">
 
     <div class="mb-3">
 
         <label>Select Staff</label>
 
-        <select name="staff_id" class="form-select" required>
+        <select name="staffid"
+                class="form-select"
+                required>
 
             <option value="">Choose Staff</option>
 
-            {% for staff in staff_members %}
+            {% for s in stafflist %}
 
-            <option value="{{ staff.id }}"
-                {% if trek.staff_id == staff.id %}selected{% endif %}>
+            <option value="{{ s.id }}"
+                {% if t.staffid == s.id %}selected{% endif %}>
 
-                {{ staff.name }} - {{ staff.email }}
+                {{ s.name }} - {{ s.email }}
 
             </option>
 
@@ -33,11 +31,12 @@
 
     </div>
 
-    <button type="submit" class="btn btn-primary">
+    <button type="submit"
+            class="btn btn-primary">
         Assign
     </button>
 
-    <a href="{{ url_for('manage_treks') }}"
+    <a href="{{ url_for('managetreks') }}"
        class="btn btn-secondary">
         Cancel
     </a>

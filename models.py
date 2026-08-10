@@ -1,4 +1,3 @@
-#models.py 
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 
@@ -18,7 +17,6 @@ class User(UserMixin, db.Model):
     phone = db.Column(db.String(20))
 
     role = db.Column(db.String(20))
-    # admin user staff
 
     approved = db.Column(db.Boolean, default=True)
 
@@ -39,31 +37,39 @@ class Trek(db.Model):
 
     slots = db.Column(db.Integer)
 
-    available_slots = db.Column(db.Integer)
+    avslots = db.Column(db.Integer)
 
     status = db.Column(db.String(20))
 
-    start_date = db.Column(db.String(20))
+    startdate = db.Column(db.String(20))
 
-    end_date = db.Column(db.String(20))
+    enddate = db.Column(db.String(20))
 
     description = db.Column(db.Text)
 
-    staff_id = db.Column(db.Integer,
-                         db.ForeignKey('user.id'))
+    staffid = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id")
+    )
 
 
 class Booking(db.Model):
 
-    id = db.Column(db.Integer,
-                   primary_key=True)
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
 
-    user_id = db.Column(db.Integer,
-                        db.ForeignKey('user.id'))
+    userid = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id")
+    )
 
-    trek_id = db.Column(db.Integer,
-                        db.ForeignKey('trek.id'))
+    trekid = db.Column(
+        db.Integer,
+        db.ForeignKey("trek.id")
+    )
 
-    booking_date = db.Column(db.String(20))
+    bookdate = db.Column(db.String(20))
 
     status = db.Column(db.String(20))

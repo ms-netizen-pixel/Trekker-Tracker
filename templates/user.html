@@ -4,35 +4,56 @@
 
 <h2>User Dashboard</h2>
 
-<h4 class="mt-4">Available Treks</h4>
-
-<form method="GET" class="row mb-4">
+<form method="GET"
+      action="{{ url_for('userdashboard') }}"
+      class="row mb-4">
 
     <div class="col-md-4">
+
         <input type="text"
                name="location"
                class="form-control"
                placeholder="Search by location">
+
     </div>
 
     <div class="col-md-4">
-        <select name="difficulty" class="form-select">
-            <option value="">All Difficulties</option>
-            <option value="Easy">Easy</option>
-            <option value="Moderate">Moderate</option>
-            <option value="Hard">Hard</option>
+
+        <select name="difficulty"
+                class="form-select">
+
+            <option value="">
+                All Difficulties
+            </option>
+
+            <option value="Easy">
+                Easy
+            </option>
+
+            <option value="Moderate">
+                Moderate
+            </option>
+
+            <option value="Hard">
+                Hard
+            </option>
+
         </select>
+
     </div>
 
     <div class="col-md-4">
-        <button type="submit" class="btn btn-primary">
+
+        <button type="submit"
+                class="btn btn-primary">
             Search
         </button>
 
-        <a href="{{ url_for('user_dashboard') }}"
+        <a href="{{ url_for('userdashboard') }}"
            class="btn btn-secondary">
             Clear
         </a>
+
     </div>
 
 </form>
@@ -56,21 +77,24 @@
 
     <tbody>
 
-        {% for trek in treks %}
+        {% for t in treks %}
 
         <tr>
-            <td>{{ trek.name }}</td>
-            <td>{{ trek.location }}</td>
-            <td>{{ trek.difficulty }}</td>
-            <td>{{ trek.duration }} days</td>
-            <td>{{ trek.available_slots }}</td>
-            <td>{{ trek.start_date }}</td>
+
+            <td>{{ t.name }}</td>
+            <td>{{ t.location }}</td>
+            <td>{{ t.difficulty }}</td>
+            <td>{{ t.duration }} days</td>
+            <td>{{ t.avslots }}</td>
+            <td>{{ t.startdate }}</td>
 
             <td>
-                <a href="{{ url_for('book_trek', trek_id=trek.id) }}"
+
+                <a href="{{ url_for('booktrek', trekid=t.id) }}"
                    class="btn btn-success btn-sm">
                     Book
                 </a>
+
             </td>
 
         </tr>
@@ -88,14 +112,19 @@
 {% endif %}
 
 
-<a href="{{ url_for('my_bookings') }}"
+<a href="{{ url_for('mybookings') }}"
    class="btn btn-dark">
     My Bookings
 </a>
 
-<a href="{{ url_for('edit_profile') }}"
+<a href="{{ url_for('editprofile') }}"
    class="btn btn-secondary">
     Edit Profile
+</a>
+
+<a href="{{ url_for('logout') }}"
+   class="btn btn-danger">
+    Logout
 </a>
 
 {% endblock %}

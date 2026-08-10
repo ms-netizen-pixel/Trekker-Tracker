@@ -2,13 +2,11 @@
 
 {% block content %}
 
-<h2>Staff Dashboard</h2>
-
-<h4 class="mt-4">My Assigned Treks</h4>
+<h2>Assigned Treks</h2>
 
 {% if treks %}
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped mt-4">
 
     <thead>
         <tr>
@@ -23,25 +21,28 @@
 
     <tbody>
 
-        {% for trek in treks %}
+        {% for t in treks %}
 
         <tr>
-            <td>{{ trek.name }}</td>
-            <td>{{ trek.location }}</td>
-            <td>{{ trek.difficulty }}</td>
-            <td>{{ trek.available_slots }}</td>
-            <td>{{ trek.status }}</td>
+
+            <td>{{ t.name }}</td>
+            <td>{{ t.location }}</td>
+            <td>{{ t.difficulty }}</td>
+            <td>{{ t.avslots }}</td>
+            <td>{{ t.status }}</td>
 
             <td>
-                <a href="{{ url_for('staff_manage_trek', trek_id=trek.id) }}"
+
+                <a href="{{ url_for('stafftrek', trekid=t.id) }}"
                    class="btn btn-primary btn-sm">
                     Manage
                 </a>
 
-                <a href="{{ url_for('participants', trek_id=trek.id) }}"
+                <a href="{{ url_for('participants', trekid=t.id) }}"
                    class="btn btn-secondary btn-sm">
                     Participants
                 </a>
+
             </td>
 
         </tr>
@@ -54,11 +55,12 @@
 
 {% else %}
 
-<p>No treks have been assigned to you yet.</p>
+<p>No treks have been assigned to you.</p>
 
 {% endif %}
 
-<a href="{{ url_for('logout') }}" class="btn btn-danger">
+<a href="{{ url_for('logout') }}"
+   class="btn btn-secondary mt-3">
     Logout
 </a>
 

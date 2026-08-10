@@ -2,32 +2,32 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<h2>Manage Treks</h2>
 
-    <h2>Manage Treks</h2>
-    <form method="GET" action="{{ url_for('manage_treks') }}" class="mb-3">
+<form method="GET"
+      action="{{ url_for('managetreks') }}"
+      class="mb-3">
 
     <input type="text"
            name="search"
            placeholder="Search trek name"
            value="{{ search }}">
 
-    <button type="submit" class="btn btn-primary">
+    <button type="submit"
+            class="btn btn-primary">
         Search
     </button>
 
 </form>
 
-    <a href="{{ url_for('add_trek') }}" class="btn btn-success">
-        Add Trek
-    </a>
-
-</div>
-
+<a href="{{ url_for('addtrek') }}"
+   class="btn btn-success">
+    Add Trek
+</a>
 
 {% if treks %}
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped mt-4">
 
     <thead>
 
@@ -45,35 +45,34 @@
 
     </thead>
 
-
     <tbody>
 
-        {% for trek in treks %}
+        {% for t in treks %}
 
         <tr>
 
-            <td>{{ trek.id }}</td>
-            <td>{{ trek.name }}</td>
-            <td>{{ trek.location }}</td>
-            <td>{{ trek.difficulty }}</td>
-            <td>{{ trek.available_slots }}</td>
-            <td>{{ trek.status }}</td>
-            <td>{{ trek.start_date }}</td>
-            <td>{{ trek.end_date }}</td>
+            <td>{{ t.id }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.location }}</td>
+            <td>{{ t.difficulty }}</td>
+            <td>{{ t.avslots }}</td>
+            <td>{{ t.status }}</td>
+            <td>{{ t.startdate }}</td>
+            <td>{{ t.enddate }}</td>
 
             <td>
 
-                <a href="{{ url_for('edit_trek', trek_id=trek.id) }}"
+                <a href="{{ url_for('edittrek', trekid=t.id) }}"
                    class="btn btn-warning btn-sm">
                     Edit
                 </a>
 
-                <a href="{{ url_for('delete_trek', trek_id=trek.id) }}"
+                <a href="{{ url_for('deletetrek', trekid=t.id) }}"
                    class="btn btn-danger btn-sm">
                     Delete
                 </a>
 
-                <a href="{{ url_for('assign_staff', trek_id=trek.id) }}"
+                <a href="{{ url_for('assignstaff', trekid=t.id) }}"
                    class="btn btn-info btn-sm">
                     Assign Staff
                 </a>
@@ -88,16 +87,14 @@
 
 </table>
 
-
 {% else %}
 
-<p>No treks have been added yet.</p>
+<p class="mt-4">No treks found.</p>
 
 {% endif %}
 
-
-<a href="{{ url_for('admin_dashboard') }}"
-   class="btn btn-secondary">
+<a href="{{ url_for('admindashboard') }}"
+   class="btn btn-secondary mt-3">
     Back to Dashboard
 </a>
 

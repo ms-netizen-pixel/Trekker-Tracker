@@ -2,9 +2,7 @@
 
 {% block content %}
 
-<h2>Participants</h2>
-
-<h4>{{ trek.name }}</h4>
+<h2>Trek Participants</h2>
 
 {% if bookings %}
 
@@ -21,13 +19,13 @@
 
     <tbody>
 
-        {% for booking in bookings %}
+        {% for b in bookings %}
 
         <tr>
-            <td>{{ booking.id }}</td>
-            <td>{{ booking.user_id }}</td>
-            <td>{{ booking.booking_date }}</td>
-            <td>{{ booking.status }}</td>
+            <td>{{ b.id }}</td>
+            <td>{{ b.userid }}</td>
+            <td>{{ b.bookdate }}</td>
+            <td>{{ b.status }}</td>
         </tr>
 
         {% endfor %}
@@ -38,11 +36,11 @@
 
 {% else %}
 
-<p>No participants have booked this trek yet.</p>
+<p>No participants found for this trek.</p>
 
 {% endif %}
 
-<a href="{{ url_for('staff_dashboard') }}"
+<a href="{{ url_for('staffdashboard') }}"
    class="btn btn-secondary">
     Back to Dashboard
 </a>

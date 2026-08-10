@@ -4,44 +4,46 @@
 
 <h2>Manage Trek</h2>
 
-<h4>{{ trek.name }}</h4>
-
-<form method="POST" class="mt-4">
+<form method="POST">
 
     <div class="mb-3">
+
         <label>Available Slots</label>
 
         <input type="number"
-               name="available_slots"
+               name="avslots"
                class="form-control"
-               value="{{ trek.available_slots }}"
+               value="{{ t.avslots }}"
                min="0"
                required>
+
     </div>
 
     <div class="mb-3">
 
         <label>Trek Status</label>
 
-        <select name="status" class="form-select" required>
+        <select name="status"
+                class="form-select"
+                required>
 
             <option value="Open"
-                {% if trek.status == "Open" %}selected{% endif %}>
+                {% if t.status == "Open" %}selected{% endif %}>
                 Open
             </option>
 
             <option value="Closed"
-                {% if trek.status == "Closed" %}selected{% endif %}>
+                {% if t.status == "Closed" %}selected{% endif %}>
                 Closed
             </option>
 
             <option value="Started"
-                {% if trek.status == "Started" %}selected{% endif %}>
+                {% if t.status == "Started" %}selected{% endif %}>
                 Started
             </option>
 
             <option value="Completed"
-                {% if trek.status == "Completed" %}selected{% endif %}>
+                {% if t.status == "Completed" %}selected{% endif %}>
                 Completed
             </option>
 
@@ -49,11 +51,12 @@
 
     </div>
 
-    <button type="submit" class="btn btn-primary">
+    <button type="submit"
+            class="btn btn-primary">
         Update Trek
     </button>
 
-    <a href="{{ url_for('staff_dashboard') }}"
+    <a href="{{ url_for('staffdashboard') }}"
        class="btn btn-secondary">
         Cancel
     </a>
