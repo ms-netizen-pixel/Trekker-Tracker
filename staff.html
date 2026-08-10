@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Staff Dashboard</h2>
+
+<h4 class="mt-4">My Assigned Treks</h4>
+
+{% if treks %}
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Trek</th>
+            <th>Location</th>
+            <th>Difficulty</th>
+            <th>Available Slots</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for trek in treks %}
+
+        <tr>
+            <td>{{ trek.name }}</td>
+            <td>{{ trek.location }}</td>
+            <td>{{ trek.difficulty }}</td>
+            <td>{{ trek.available_slots }}</td>
+            <td>{{ trek.status }}</td>
+
+            <td>
+                <a href="{{ url_for('staff_manage_trek', trek_id=trek.id) }}"
+                   class="btn btn-primary btn-sm">
+                    Manage
+                </a>
+
+                <a href="{{ url_for('participants', trek_id=trek.id) }}"
+                   class="btn btn-secondary btn-sm">
+                    Participants
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<p>No treks have been assigned to you yet.</p>
+
+{% endif %}
+
+<a href="{{ url_for('logout') }}" class="btn btn-danger">
+    Logout
+</a>
+
+{% endblock %}
