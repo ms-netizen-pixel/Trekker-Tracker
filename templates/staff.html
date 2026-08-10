@@ -2,11 +2,11 @@
 
 {% block content %}
 
-<h2>Assigned Treks</h2>
+<h2>Staff Dashboard</h2>
 
 {% if treks %}
 
-<table class="table table-bordered table-striped mt-4">
+<table class="table table-bordered table-striped">
 
     <thead>
         <tr>
@@ -15,6 +15,7 @@
             <th>Difficulty</th>
             <th>Available Slots</th>
             <th>Status</th>
+            <th>Registered Users</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -30,6 +31,8 @@
             <td>{{ t.difficulty }}</td>
             <td>{{ t.avslots }}</td>
             <td>{{ t.status }}</td>
+
+            <td>{{ counts[t.id] }}</td>
 
             <td>
 
@@ -60,7 +63,7 @@
 {% endif %}
 
 <a href="{{ url_for('logout') }}"
-   class="btn btn-secondary mt-3">
+   class="btn btn-danger">
     Logout
 </a>
 

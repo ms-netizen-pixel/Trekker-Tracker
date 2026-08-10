@@ -1,8 +1,8 @@
-
 from flask import Flask, render_template, request, redirect, url_for, session
 from config import Config
 from models import db, User, Trek, Booking
 from datetime import date
+from sqlalchemy import or_
 
 
 app = Flask(__name__)
@@ -175,17 +175,27 @@ def managetreks():
     if not isadmin():
         return redirect(url_for("login"))
 
-    search = request.args.get(
-        "search",
-        ""
-    )
+    search = request.args.get("search", "")
 
     if search:
-        treks = Trek.query.filter(
-            Trek.name.contains(search)
-        ).all()
+
+        if search.isdigit():
+
+            treks = Trek.query.filter(
+                or_(
+                    Trek.name.contains(search),
+                    Trek.id == int(search)
+                )
+            ).all()
+
+        else:
+
+            treks = Trek.query.filter(
+                Trek.name.contains(search)
+            ).all()
 
     else:
+
         treks = Trek.query.all()
 
     return render_template(
@@ -285,17 +295,26 @@ def managestaff():
     if not isadmin():
         return redirect(url_for("login"))
 
-    search = request.args.get(
-        "search",
-        ""
-    )
+    search = request.args.get("search", "")
 
     if search:
 
-        stafflist = User.query.filter(
-            User.role == "staff",
-            User.name.contains(search)
-        ).all()
+        if search.isdigit():
+
+            stafflist = User.query.filter(
+                User.role == "staff",
+                or_(
+                    User.name.contains(search),
+                    User.id == int(search)
+                )
+            ).all()
+
+        else:
+
+            stafflist = User.query.filter(
+                User.role == "staff",
+                User.name.contains(search)
+            ).all()
 
     else:
 
@@ -361,17 +380,26 @@ def manageusers():
     if not isadmin():
         return redirect(url_for("login"))
 
-    search = request.args.get(
-        "search",
-        ""
-    )
+    search = request.args.get("search", "")
 
     if search:
 
-        users = User.query.filter(
-            User.role == "user",
-            User.name.contains(search)
-        ).all()
+        if search.isdigit():
+
+            users = User.query.filter(
+                User.role == "user",
+                or_(
+                    User.name.contains(search),
+                    User.id == int(search)
+                )
+            ).all()
+
+        else:
+
+            users = User.query.filter(
+                User.role == "user",
+                User.name.contains(search)
+            ).all()
 
     else:
 
@@ -627,9 +655,22 @@ def staffdashboard():
         staffid=staffid
     ).all()
 
+    counts = {}
+
+    for t in treks:
+
+        count = Booking.query.filter_by(
+            trekid=t.id
+        ).filter(
+            Booking.status != "Cancelled"
+        ).count()
+
+        counts[t.id] = count
+
     return render_template(
         "staff.html",
-        treks=treks
+        treks=treks,
+        counts=counts
     )
 
 
@@ -699,4 +740,3 @@ def participants(trekid):
 
 if __name__ == "__main__":
     app.run(debug=True)
-

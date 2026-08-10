@@ -10,7 +10,7 @@
 
     <input type="text"
            name="search"
-           placeholder="Search user name"
+           placeholder="Search user name or ID"
            value="{{ search }}">
 
     <button type="submit"
@@ -19,6 +19,8 @@
     </button>
 
 </form>
+
+{% if users %}
 
 <table class="table table-bordered table-striped mt-4">
 
@@ -79,6 +81,12 @@
     </tbody>
 
 </table>
+
+{% else %}
+
+<p>No users found.</p>
+
+{% endif %}
 
 <a href="{{ url_for('admindashboard') }}"
    class="btn btn-secondary">

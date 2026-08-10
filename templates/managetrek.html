@@ -10,7 +10,7 @@
 
     <input type="text"
            name="search"
-           placeholder="Search trek name"
+           placeholder="Search trek name or ID"
            value="{{ search }}">
 
     <button type="submit"
@@ -30,7 +30,6 @@
 <table class="table table-bordered table-striped mt-4">
 
     <thead>
-
         <tr>
             <th>ID</th>
             <th>Trek Name</th>
@@ -42,7 +41,6 @@
             <th>End Date</th>
             <th>Actions</th>
         </tr>
-
     </thead>
 
     <tbody>
@@ -50,7 +48,6 @@
         {% for t in treks %}
 
         <tr>
-
             <td>{{ t.id }}</td>
             <td>{{ t.name }}</td>
             <td>{{ t.location }}</td>
@@ -78,7 +75,6 @@
                 </a>
 
             </td>
-
         </tr>
 
         {% endfor %}

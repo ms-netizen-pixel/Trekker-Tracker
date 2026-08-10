@@ -10,7 +10,7 @@
 
     <input type="text"
            name="search"
-           placeholder="Search staff name"
+           placeholder="Search staff name or ID"
            value="{{ search }}">
 
     <button type="submit"
@@ -19,6 +19,8 @@
     </button>
 
 </form>
+
+{% if stafflist %}
 
 <table class="table table-bordered table-striped mt-4">
 
@@ -97,6 +99,12 @@
     </tbody>
 
 </table>
+
+{% else %}
+
+<p>No staff members found.</p>
+
+{% endif %}
 
 <a href="{{ url_for('admindashboard') }}"
    class="btn btn-secondary">
