@@ -9,7 +9,16 @@ app = Flask(__name__)
 app.config.from_object(Config)
 
 db.init_app(app)
+def is_admin():
+    return session.get("role") == "admin"
 
+
+def is_staff():
+    return session.get("role") == "staff"
+
+
+def is_user():
+    return session.get("role") == "user"
 
 # Create database tables and admin account
 with app.app_context():
@@ -70,7 +79,7 @@ def login():
             return redirect(url_for("admin_dashboard"))
 
         elif user.role == "staff":
-            return "Staff login successful"
+            return redirect(url_for("staff_dashboard"))
 
         else:
             return redirect(url_for("user_dashboard"))
@@ -132,7 +141,8 @@ def register():
 # Admin dashboard
 @app.route("/admin/dashboard")
 def admin_dashboard():
-
+    if not is_admin():
+        return redirect(url_for("login"))
     trek_count = Trek.query.count()
 
     user_count = User.query.filter(
@@ -153,11 +163,19 @@ def admin_dashboard():
 @app.route("/admin/treks")
 def manage_treks():
 
-    treks = Trek.query.all()
+    search = request.args.get("search", "")
+
+    if search:
+        treks = Trek.query.filter(
+            Trek.name.contains(search)
+        ).all()
+    else:
+        treks = Trek.query.all()
 
     return render_template(
         "managetrek.html",
-        treks=treks
+        treks=treks,
+        search=search
     )
 
 
@@ -240,15 +258,21 @@ def delete_trek(trek_id):
 @app.route("/admin/staff")
 def manage_staff():
 
-    staff_members = User.query.filter_by(
-        role="staff"
-    ).all()
+    search = request.args.get("search", "")
+
+    if search:
+        staff_members = User.query.filter(
+            User.role == "staff",
+            User.name.contains(search)
+        ).all()
+    else:
+        staff_members = User.query.filter_by(role="staff").all()
 
     return render_template(
         "managestaff.html",
-        staff_members=staff_members
+        staff_members=staff_members,
+        search=search
     )
-
 
 # Approve staff
 @app.route("/admin/staff/approve/<int:staff_id>")
@@ -291,15 +315,23 @@ def unblacklist_staff(staff_id):
 
 # Manage users
 @app.route("/admin/users")
+#@app.route("/admin/users")
 def manage_users():
 
-    users = User.query.filter_by(
-        role="user"
-    ).all()
+    search = request.args.get("search", "")
+
+    if search:
+        users = User.query.filter(
+            User.role == "user",
+            User.name.contains(search)
+        ).all()
+    else:
+        users = User.query.filter_by(role="user").all()
 
     return render_template(
         "manageusers.html",
-        users=users
+        users=users,
+        search=search
     )
 
 
@@ -377,7 +409,7 @@ def manage_bookings():
 @app.route("/user/dashboard")
 def user_dashboard():
 
-    if "user_id" not in session:
+    if not is_user():
         return redirect(url_for("login"))
 
     location = request.args.get("location")
@@ -491,7 +523,32 @@ def edit_profile():
         user=user
     )
 
+# Cancel booking
+@app.route("/user/cancel/<int:booking_id>")
+def cancel_booking(booking_id):
 
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    booking = Booking.query.get_or_404(booking_id)
+
+    # User can only cancel their own booking
+    if booking.user_id != session["user_id"]:
+        return "You cannot cancel this booking"
+
+    if booking.status != "Booked":
+        return "This booking cannot be cancelled"
+
+    trek = Trek.query.get_or_404(booking.trek_id)
+
+    booking.status = "Cancelled"
+
+    # Give the slot back
+    trek.available_slots += 1
+
+    db.session.commit()
+
+    return redirect(url_for("my_bookings"))
 # ---------------- STAFF ----------------
 
 
@@ -499,6 +556,7 @@ def edit_profile():
 @app.route("/staff/dashboard")
 def staff_dashboard():
 
+    
     if "user_id" not in session:
         return redirect(url_for("login"))
 

@@ -5,6 +5,18 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
 
     <h2>Manage Treks</h2>
+    <form method="GET" action="{{ url_for('manage_treks') }}" class="mb-3">
+
+    <input type="text"
+           name="search"
+           placeholder="Search trek name"
+           value="{{ search }}">
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+</form>
 
     <a href="{{ url_for('add_trek') }}" class="btn btn-success">
         Add Trek

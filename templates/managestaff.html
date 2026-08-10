@@ -4,6 +4,22 @@
 
 <h2>Manage Staff</h2>
 
+<form method="GET"
+      action="{{ url_for('manage_staff') }}"
+      class="mb-3">
+
+    <input type="text"
+           name="search"
+           placeholder="Search staff name"
+           value="{{ search }}">
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+</form>
+
+
 <table class="table table-bordered table-striped mt-4">
 
     <thead>
@@ -53,19 +69,25 @@
                     </a>
                 {% endif %}
 
+
                 {% if staff.blacklisted %}
+
                     <a href="{{ url_for('unblacklist_staff', staff_id=staff.id) }}"
                        class="btn btn-secondary btn-sm">
                         Unblacklist
                     </a>
+
                 {% else %}
+
                     <a href="{{ url_for('blacklist_staff', staff_id=staff.id) }}"
                        class="btn btn-danger btn-sm">
                         Blacklist
                     </a>
+
                 {% endif %}
 
             </td>
+
         </tr>
 
         {% endfor %}
@@ -74,7 +96,9 @@
 
 </table>
 
-<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+
+<a href="{{ url_for('admin_dashboard') }}"
+   class="btn btn-secondary">
     Back to Dashboard
 </a>
 

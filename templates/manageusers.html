@@ -4,6 +4,22 @@
 
 <h2>Manage Users</h2>
 
+<form method="GET"
+      action="{{ url_for('manage_users') }}"
+      class="mb-3">
+
+    <input type="text"
+           name="search"
+           placeholder="Search user name"
+           value="{{ search }}">
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+</form>
+
+
 <table class="table table-bordered table-striped mt-4">
 
     <thead>
@@ -62,6 +78,7 @@
     </tbody>
 
 </table>
+
 
 <a href="{{ url_for('admin_dashboard') }}"
    class="btn btn-secondary">
