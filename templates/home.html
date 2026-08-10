@@ -2,10 +2,71 @@
 
 {% block content %}
 
-<h2>Welcome to Trekking Management Application</h2>
+<div class="text-center">
 
-<a href="/login" class="btn btn-primary">Login</a>
+    <!-- Main Heading -->
+    <h1 class="fw-normal mb-4">
+        Trekking Management Application
+    </h1>
 
-<a href="/register" class="btn btn-success">Register</a>
+
+    <!-- Login and Register Buttons -->
+    <div class="mb-5">
+
+        <a href="{{ url_for('login') }}"
+           class="btn btn-primary btn-lg px-5 py-3 me-2">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}"
+           class="btn btn-success btn-lg px-5 py-3">
+            Register
+        </a>
+
+    </div>
+
+
+    <!-- User Guide Box -->
+    <div class="p-5 bg-light rounded-3 border mb-4">
+
+        <h2 class="fw-bold">
+            User guide:
+        </h2>
+
+        <p class="fs-5 mt-3">
+            Read the User Guide to understand how to use this application.
+
+            <br>
+            This application user guide provides step by step instructions on how to navigate.
+            
+        </p>
+
+        <a href="{{ url_for('user_guide') }}"
+           class="btn btn-outline-primary btn-lg mt-3">
+            View User Guide
+        </a>
+
+    </div>
+
+
+ <div class="p-3 bg-light rounded-3 border mb-4">
+
+    <h4 class="fw-bold">
+        About the Creator
+    </h4>
+
+    <p class="mt-2 mb-1">
+        This Trekking Management Application was created by Mathanghi S, 
+        a student currently pursuing a Bachelor's degree in Data Science 
+        and Applications.
+
+        She is passionate about technology and enjoys developing applications. 
+        She hopes to contribute more to the field of technology, and this 
+        application is the first step in her journey.
+
+        She hopes users are able to use this application to its fullest potential.
+    </p>
+
+</div>
 
 {% endblock %}

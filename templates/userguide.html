@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">User Guide</h2>
+
+<div class="card p-4">
+
+    <hr>
+
+    <h4>How to sign up: </h4>
+    <p>
+        If you wish to register for a trek, and you are a new user, please sign up first.
+        If you dont have an account, create it using your name, email, phone number and password.
+        If you are admin, please contact the previous admin to create your account.
+    </p>
+
+    <h4>How to Login:</h4>
+    <p>
+        Login using your registered email and password.
+        If you are staff member, contact the admin to assign you to a trek.
+    </p>
+
+    <h4>How to Browse and book Treks:</h4>
+    <p>
+        The open and avaibale treks will be present. 
+        View available treks and search based onlocation and difficulty.
+        Choose an open trek and click the Book button. If no slots are available, kindly contact admin and wait for openings.
+    </p>
+
+
+    <h4>How to View, edit and cancel Bookings</h4>
+    <p>
+        Go to My Bookings to view your current bookings and trekking history.
+        you can use "Edit Profile" to update your details. 
+        "Cancel Booking" can be used to cancel your booking. 
+    </p>
+<hr><hr>
+
+<h5 class="mt-4">Creator Details</h5>
+
+<div class="mt-3">
+
+    <p class="mb-2">
+        <strong>Name:</strong> Mathanghi S
+    </p>
+
+    <p class="mb-2">
+        <strong>Email:</strong> 25f2008746@ds.study.iitm.ac.in
+    </p>
+
+</div>
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="{{ url_for('home') }}"
+       class="btn btn-secondary">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

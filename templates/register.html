@@ -18,7 +18,14 @@
 
     <div class="mb-3">
         <label>Phone Number</label>
-        <input type="text" name="phone" class="form-control" required>
+        <input type="tel"
+       name="phone"
+       class="form-control"
+       pattern="[0-9]{10}"
+       maxlength="10"
+       minlength="10"
+       placeholder="Enter 10 digit phone number"
+       required>
     </div>
 
     <div class="mb-3">

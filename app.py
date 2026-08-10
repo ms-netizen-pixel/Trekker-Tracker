@@ -47,6 +47,13 @@ with app.app_context():
 def home():
     return render_template("home.html")
 
+@app.route("/user-guide")
+def user_guide():
+    return render_template("userguide.html")
+
+
+
+
 
 # Login
 @app.route("/login", methods=["GET", "POST"])
@@ -105,6 +112,8 @@ def register():
         name = request.form["name"]
         email = request.form["email"]
         phone = request.form["phone"]
+        if not phone.isdigit() or len(phone) != 10:
+            return "Phone number must contain exactly 10 digits"
         password = request.form["password"]
         role = request.form["role"]
 
